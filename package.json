@@ -1,0 +1,37 @@
+{
+  "name": "aloe-fernandez-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr resources/js/ssr.ts",
+    "typecheck": "php artisan wayfinder:generate --no-interaction && vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@inertiajs/vue3": "^2.0.0",
+    "@vue/server-renderer": "^3.5.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-vue-next": "^0.577.0",
+    "reka-ui": "^2.6.0",
+    "tailwind-merge": "^3.4.0",
+    "vue": "^3.5.0",
+    "vue-sonner": "^2.0.0"
+  },
+  "devDependencies": {
+    "@laravel/vite-plugin-wayfinder": "^0.1.4",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@vitejs/plugin-vue": "^5.2.0",
+    "concurrently": "^9.1.0",
+    "laravel-vite-plugin": "^1.3.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.8.0",
+    "vite": "^6.3.0",
+    "vue-tsc": "^3.4.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
