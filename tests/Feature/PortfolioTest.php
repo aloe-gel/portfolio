@@ -194,7 +194,7 @@ it('controls indexing and publishing for the sitemap, robots, and blog', functio
     $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /');
     $this->get('/sitemap.xml')->assertNotFound();
     $this->get('/blog')->assertNotFound();
-    $settings = SiteSetting::create(['site_name' => 'Portfolio', 'description' => 'Developer portfolio', 'blog_enabled' => true, 'indexable' => true]);
+    $settings = SiteSetting::create(['id' => 1, 'site_name' => 'Portfolio', 'description' => 'Developer portfolio', 'blog_enabled' => true, 'indexable' => true]);
     $post = Post::create(['title' => 'A technical note', 'slug' => 'technical-note', 'excerpt' => 'Technical notes.', 'body' => 'A published note.', 'published' => true]);
     Project::factory()->create(['slug' => 'hidden-project', 'published' => false]);
     $this->get('/sitemap.xml')->assertOk()->assertSee('/blog/'.$post->slug)->assertDontSee('hidden-project');
