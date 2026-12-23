@@ -61,6 +61,16 @@ The contact form validates service and budget selections, applies a honeypot and
 
 ## Production deployment
 
+### Vercel
+
+Use the **Container** framework preset for this Laravel app. `Dockerfile.vercel` selects that preset when Vercel detects a frontend framework. Use the project's root directory and clear any custom Install, Build, or Output Directory overrides so Vercel builds the image. The image installs Composer and npm dependencies, builds the Vite assets with PHP available for Wayfinder, and serves Laravel with FrankenPHP. Inertia renders pages in the browser on this deployment.
+
+Set `APP_KEY`, `APP_URL`, and `ASSET_URL` in Vercel. Use the deployment's HTTPS origin for both URLs. Configure a reachable MySQL database with the `DB_*` environment variables and run `php artisan migrate --force` against it from a release environment with database access. Create an administrator there with `php artisan portfolio:admin your-email@example.com`. The image excludes the local SQLite database and uploads.
+
+Vercel container storage is temporary. The current screenshot and résumé uploads use local storage, so they need a durable storage backend before those features can be used reliably on Vercel. Run the inquiry queue worker separately if email notifications are enabled.
+
+### PHP server
+
 1. Configure the web server’s document root as `public/`, enforce HTTPS, and forward application paths to `public/index.php`. Serve static assets directly. Provide correct forwarded headers at the app’s trusted proxy. Set upload and POST limits large enough for a 10 MB PDF plus form overhead.
 2. Install dependencies and build. Keep the two lockfiles. Deploy both `public/build` and `bootstrap/ssr` from the build if you use SSR.
 

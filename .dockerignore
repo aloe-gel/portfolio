@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+.vercel
+auth.json
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+bootstrap/cache
+bootstrap/ssr
+database/*.sqlite*
+resources/js/actions
+resources/js/routes
+resources/js/wayfinder
+storage
